@@ -1,6 +1,7 @@
 module Main where
 
 import Day01 qualified
+import Day02 qualified
 import Main.Utf8 qualified as Utf8
 
 {- |
@@ -24,6 +25,9 @@ runDay day = do
     "1" -> do
       putTextLn $ "Part 1: " <> show (Day01.part1 input)
       putTextLn $ "Part 2: " <> show (Day01.part2 input)
+    "2" -> do
+      putTextLn $ "Part 1: " <> show (Day02.part1 input)
+      putTextLn $ "Part 2: " <> show (Day02.part2 input)
     _ -> putTextLn $ "Day " <> toText day <> " not implemented"
 
 runDayPart :: String -> String -> IO ()
@@ -32,6 +36,8 @@ runDayPart day part = do
   case (day, part) of
     ("1", "1") -> putTextLn $ "Part 1: " <> show (Day01.part1 input)
     ("1", "2") -> putTextLn $ "Part 2: " <> show (Day01.part2 input)
+    ("2", "1") -> putTextLn $ "Part 1: " <> show (Day02.part1 input)
+    ("2", "2") -> putTextLn $ "Part 2: " <> show (Day02.part2 input)
     _ -> putTextLn $ "Day " <> toText day <> " part " <> toText part <> " not implemented"
 
 readInput :: String -> IO Text

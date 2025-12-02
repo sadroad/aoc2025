@@ -20,6 +20,3 @@ watch *ARGS:
 
 test:
   cabal test
-
-test-watch:
-  ghcid --command="cabal repl aoc2025-test" --test=":main"
