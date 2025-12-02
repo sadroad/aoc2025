@@ -1,0 +1,8 @@
+cradle:
+  cabal:
+    - path: "src"
+      component: "lib:aoc2025"
+    - path: "app"
+      component: "exe:aoc2025"
+    - path: "test"
+      component: "test:aoc2025-test"

@@ -1,0 +1,85 @@
+cabal-version:      2.4
+name:               aoc2025
+version:            0.1.0.0
+license:            MIT
+copyright:          2022 sadroad
+maintainer:         srid@srid.ca
+author:             sadroad
+category:           Web
+homepage:           https://srid.ca/aoc2025
+
+-- TODO: Before hackage release.
+-- A short (one-line) description of the package.
+synopsis:           A template for Haskell projects using Nix
+
+-- A longer description of the package.
+-- description:
+
+-- A URL where users can report bugs.
+-- bug-reports:
+
+extra-source-files:
+  LICENSE
+  README.md
+
+common shared
+  ghc-options:
+    -Wall -Wincomplete-record-updates -Wincomplete-uni-patterns
+    -Wmissing-deriving-strategies -Wunused-foralls -Wunused-foralls
+    -fprint-explicit-foralls -fprint-explicit-kinds -Werror
+
+  mixins:
+    base hiding (Prelude),
+    relude (Relude as Prelude, Relude.Container.One),
+    relude
+
+  default-extensions:
+    DataKinds
+    DerivingStrategies
+    DerivingVia
+    LambdaCase
+    MultiWayIf
+    NoStarIsType
+    OverloadedStrings
+    StrictData
+    TypeFamilies
+    ViewPatterns
+
+  build-depends:
+    , aeson
+    , async
+    , base          >=4   && <5
+    , data-default
+    , directory
+    , filepath
+    , mtl
+    , optics-core
+    , profunctors
+    , relude        >=1.0
+    , shower
+    , time
+    , with-utf8
+
+  default-language:   GHC2021
+
+test-suite aoc2025-test
+  import: shared
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Spec.hs
+  other-modules: Day01Spec
+  build-depends:
+    , aoc2025
+    , hspec
+    , hspec-discover
+
+library
+  import: shared
+  hs-source-dirs: src
+  exposed-modules: Day01
+
+executable aoc2025
+  import:  shared
+  main-is: Main.hs
+  hs-source-dirs: app
+  build-depends: aoc2025
